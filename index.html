@@ -11,11 +11,13 @@ h1 { font-size:26px; }
 .card { background:#fff; border:1px solid #999; border-left:10px solid #999; padding:14px; }
 .card.up   { border-left-color:#2e9e44; }
 .card.down { border-left-color:#c0392b; }
+.card.blocked { border-left-color:#e67e22; }
 .card h3 { margin:0 0 6px; font-size:15px; word-break:break-all; }
 .card a { color:#1a4d8f; text-decoration:none; }
 .badge { display:inline-block; padding:2px 10px; border-radius:4px; color:#fff; font-weight:bold; font-size:13px; }
 .up .badge { background:#2e9e44; }
 .down .badge { background:#c0392b; }
+.blocked .badge { background:#e67e22; }
 .detail { font-size:13px; color:#444; margin-top:8px; line-height:1.5; }
 </style>
 </head>
@@ -33,12 +35,17 @@ h1 { font-size:26px; }
     meta.textContent = "Ostatni test: " + new Date(data.checked_at).toLocaleString("pl-PL");
     data.results.forEach(r => {
       const up = r.code >= 200 && r.code < 400;
+      const blocked = r.code === 403 || r.code === 429 || r.code === 999;
+      const state = up ? "up" : (blocked ? "blocked" : "down");
+      const label = up ? "DZIAŁA" : (blocked ? "BLOKADA BOTA" : "BŁĄD");
       const card = document.createElement("div");
-      card.className = "card " + (up ? "up" : "down");
+      card.className = "card " + state;
       card.innerHTML =
         '<h3><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' + r.url + '</a></h3>' +
-        '<span class="badge">' + (up ? "DZIAŁA" : "BŁĄD") + '</span>' +
-        '<div class="detail">Kod HTTP: <b>' + r.code + '</b><br>Czas odpowiedzi: <b>' + r.ms + ' ms</b></div>';
+        '<span class="badge">' + label + '</span>' +
+        '<div class="detail">Kod HTTP: <b>' + r.code + '</b><br>Czas odpowiedzi: <b>' + r.ms + ' ms</b>' +
+        (blocked ? '<br>Serwer odrzuca automatyczne testy — serwis może działać normalnie w przeglądarce.' : '') +
+        '</div>';
       grid.appendChild(card);
     });
   } catch (e) {
