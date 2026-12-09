@@ -22,12 +22,25 @@ jobs:
         run: |
           mkdir -p tmp
           echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > tmp/meta.txt
+          : > tmp/results.ndjson
+          if [ ! -f urls.txt ]; then
+            echo "BŁĄD: nie ma pliku urls.txt w katalogu głównym repo. Dodaj go pod dokładnie tą nazwą." >&2
+            ls -la
+            exit 1
+          fi
+          # czyść znaki CR, spacje i puste linie
+          tr -d '\r' < urls.txt | sed 's/[[:space:]]//g' | grep -v '^$' > tmp/urls_clean.txt
+          n=0
           while IFS= read -r url; do
-            [ -z "$url" ] && continue
-            code=$(curl -s -o /dev/null -m 20 -w "%{http_code}" -L -A "Mozilla/5.0 status-check" "$url" || echo 000)
-            ms=$(curl -s -o /dev/null -m 20 -w "%{time_total}" -L -A "Mozilla/5.0 status-check" "$url" | awk '{print int($1*1000)}')
-            echo "{\"url\":\"$url\",\"code\":$code,\"ms\":$ms}" >> tmp/results.ndjson
-          done < urls.txt
+            n=$((n+1))
+            out=$(curl -s -o /dev/null -m 20 -L -A "Mozilla/5.0 status-check" \
+                  -w "%{http_code} %{time_total}" "$url" || true)
+            code=$(echo "$out" | awk '{print $1}')
+            ms=$(echo "$out" | awk '{printf "%d", $2*1000}')
+            [ -z "$code" ] && code=000
+            python3 -c "import json,sys; print(json.dumps({'url':sys.argv[1],'code':int(sys.argv[2]),'ms':int(sys.argv[3])}))" "$url" "$code" "$ms" >> tmp/results.ndjson
+            echo "[$n] $url -> $code (${ms} ms)"
+          done < tmp/urls_clean.txt
 
       - name: Zbuduj status.json
         run: |
@@ -36,6 +49,7 @@ jobs:
           meta = open("tmp/meta.txt").read().strip().split("=",1)[1]
           rows = [json.loads(l) for l in open("tmp/results.ndjson") if l.strip()]
           json.dump({"checked_at": meta, "results": rows}, open("status.json","w"), indent=2, ensure_ascii=False)
+          print(f"OK: {len(rows)} adresów zapisanych do status.json")
           EOF
 
       - name: Commit status.json
