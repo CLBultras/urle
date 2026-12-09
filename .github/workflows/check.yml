@@ -33,11 +33,25 @@ jobs:
           n=0
           while IFS= read -r url; do
             n=$((n+1))
-            out=$(curl -s -o /dev/null -m 20 -L -A "Mozilla/5.0 status-check" \
+            out=$(curl -s -o /dev/null -m 25 -L --compressed --http1.1 \
+                  -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+                  -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
+                  -H "Accept-Language: pl-PL,pl;q=0.9,en;q=0.8" \
+                  -H "Connection: keep-alive" \
                   -w "%{http_code} %{time_total}" "$url" || true)
             code=$(echo "$out" | awk '{print $1}')
             ms=$(echo "$out" | awk '{printf "%d", $2*1000}')
             [ -z "$code" ] && code=000
+            # druga próba z krótszym timeoutem, gdy pierwsza padła (sieci przekłamania)
+            if [ "$code" = "000" ] || [ "$code" = "" ]; then
+              sleep 2
+              out=$(curl -s -o /dev/null -m 25 -L --compressed --http1.1 \
+                    -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+                    -w "%{http_code} %{time_total}" "$url" || true)
+              code=$(echo "$out" | awk '{print $1}')
+              ms=$(echo "$out" | awk '{printf "%d", $2*1000}')
+              [ -z "$code" ] && code=000
+            fi
             python3 -c "import json,sys; print(json.dumps({'url':sys.argv[1],'code':int(sys.argv[2]),'ms':int(sys.argv[3])}))" "$url" "$code" "$ms" >> tmp/results.ndjson
             echo "[$n] $url -> $code (${ms} ms)"
           done < tmp/urls_clean.txt
