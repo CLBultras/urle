@@ -1,30 +1,30 @@
 {
-  "checked_at": "2026-12-20T06:17:18Z",
+  "checked_at": "2026-12-20T07:26:49Z",
   "results": [
     {
       "url": "https://clc.gios.gov.pl",
       "code": 200,
-      "ms": 3898
+      "ms": 2395
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz/",
       "code": 200,
-      "ms": 1736
+      "ms": 1158
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz-cms/",
       "code": 404,
-      "ms": 1500
+      "ms": 2741
     },
     {
       "url": "https://powietrze.gios.gov.pl/pjp/current/depoz-api/",
       "code": 404,
-      "ms": 507
+      "ms": 2932
     },
     {
       "url": "https://mjwp.gios.gov.pl/",
       "code": 200,
-      "ms": 3736
+      "ms": 650
     },
     {
       "url": "https://www.gios.gov.pl/orzecznictwo_bip/rejestr.php",
@@ -34,7 +34,7 @@
     {
       "url": "https://mfeog.gios.gov.pl/index.php/pl/",
       "code": 0,
-      "ms": 25001
+      "ms": 25002
     },
     {
       "url": "https://www.gios.gov.pl/projekt_droga/",
@@ -44,22 +44,22 @@
     {
       "url": "https://monitoringptakow.gios.gov.pl/strona-glowna.html",
       "code": 200,
-      "ms": 1201
+      "ms": 3037
     },
     {
       "url": "https://ekoinfonet.gios.gov.pl/",
       "code": 503,
-      "ms": 509
+      "ms": 3124
     },
     {
       "url": "https://siedliska.gios.gov.pl/",
       "code": 200,
-      "ms": 1247
+      "ms": 2091
     },
     {
       "url": "https://inspire.gios.gov.pl/portal/",
       "code": 200,
-      "ms": 2508
+      "ms": 1230
     },
     {
       "url": "https://www.gios.gov.pl/prtr/",
@@ -69,22 +69,22 @@
     {
       "url": "https://download.gios.gov.pl",
       "code": 0,
-      "ms": 25001
+      "ms": 25000
     },
     {
       "url": "https://monlas.gios.gov.pl/",
       "code": 200,
-      "ms": 3435
+      "ms": 1179
     },
     {
       "url": "https://morskiesiedliska.gios.gov.pl/",
       "code": 503,
-      "ms": 3153
+      "ms": 2879
     },
     {
       "url": "https://gios.gov.pl/chemizm_gleb/",
       "code": 0,
-      "ms": 25000
+      "ms": 25002
     }
   ]
 }
