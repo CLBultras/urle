@@ -1,35 +1,35 @@
 {
-  "checked_at": "2026-12-22T17:57:27Z",
+  "checked_at": "2026-12-22T18:41:22Z",
   "results": [
     {
       "url": "https://clc.gios.gov.pl",
       "code": 200,
-      "ms": 577
+      "ms": 3272
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz/",
       "code": 200,
-      "ms": 840
+      "ms": 1131
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz-cms/",
       "code": 404,
-      "ms": 984
+      "ms": 1254
     },
     {
       "url": "https://powietrze.gios.gov.pl/pjp/current/depoz-api/",
       "code": 404,
-      "ms": 532
+      "ms": 675
     },
     {
       "url": "https://mjwp.gios.gov.pl/",
       "code": 200,
-      "ms": 634
+      "ms": 816
     },
     {
       "url": "https://www.gios.gov.pl/orzecznictwo_bip/rejestr.php",
       "code": 0,
-      "ms": 25001
+      "ms": 25002
     },
     {
       "url": "https://mfeog.gios.gov.pl/index.php/pl/",
@@ -39,32 +39,32 @@
     {
       "url": "https://www.gios.gov.pl/projekt_droga/",
       "code": 0,
-      "ms": 25002
+      "ms": 25001
     },
     {
       "url": "https://monitoringptakow.gios.gov.pl/strona-glowna.html",
       "code": 200,
-      "ms": 1397
+      "ms": 1534
     },
     {
       "url": "https://ekoinfonet.gios.gov.pl/",
       "code": 503,
-      "ms": 2616
+      "ms": 2275
     },
     {
       "url": "https://siedliska.gios.gov.pl/",
       "code": 200,
-      "ms": 1327
+      "ms": 1278
     },
     {
       "url": "https://inspire.gios.gov.pl/portal/",
       "code": 200,
-      "ms": 3367
+      "ms": 876
     },
     {
       "url": "https://www.gios.gov.pl/prtr/",
       "code": 0,
-      "ms": 25000
+      "ms": 25001
     },
     {
       "url": "https://download.gios.gov.pl",
@@ -74,12 +74,12 @@
     {
       "url": "https://monlas.gios.gov.pl/",
       "code": 200,
-      "ms": 1244
+      "ms": 1975
     },
     {
       "url": "https://morskiesiedliska.gios.gov.pl/",
       "code": 503,
-      "ms": 3412
+      "ms": 1349
     },
     {
       "url": "https://gios.gov.pl/chemizm_gleb/",
