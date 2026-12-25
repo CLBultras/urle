@@ -1,90 +1,90 @@
 {
-  "checked_at": "2026-12-25T14:28:44Z",
+  "checked_at": "2026-12-25T15:14:31Z",
   "results": [
     {
       "url": "https://clc.gios.gov.pl",
       "code": 403,
-      "ms": 544
+      "ms": 740
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz/",
       "code": 200,
-      "ms": 749
+      "ms": 1984
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz-cms/",
       "code": 404,
-      "ms": 885
+      "ms": 4099
     },
     {
       "url": "https://powietrze.gios.gov.pl/pjp/current/depoz-api/",
       "code": 404,
-      "ms": 431
+      "ms": 3041
     },
     {
       "url": "https://mjwp.gios.gov.pl/",
       "code": 403,
-      "ms": 537
+      "ms": 1310
     },
     {
       "url": "https://www.gios.gov.pl/orzecznictwo_bip/rejestr.php",
       "code": 403,
-      "ms": 3256
+      "ms": 771
     },
     {
       "url": "https://mfeog.gios.gov.pl/index.php/pl/",
       "code": 403,
-      "ms": 454
+      "ms": 2859
     },
     {
       "url": "https://www.gios.gov.pl/projekt_droga/",
       "code": 403,
-      "ms": 431
+      "ms": 1188
     },
     {
       "url": "https://monitoringptakow.gios.gov.pl/strona-glowna.html",
       "code": 403,
-      "ms": 532
+      "ms": 1112
     },
     {
       "url": "https://ekoinfonet.gios.gov.pl/",
       "code": 503,
-      "ms": 470
+      "ms": 657
     },
     {
       "url": "https://siedliska.gios.gov.pl/",
       "code": 403,
-      "ms": 532
+      "ms": 624
     },
     {
       "url": "https://inspire.gios.gov.pl/portal/",
       "code": 200,
-      "ms": 881
+      "ms": 1216
     },
     {
       "url": "https://www.gios.gov.pl/prtr/",
       "code": 403,
-      "ms": 321
+      "ms": 493
     },
     {
       "url": "https://download.gios.gov.pl",
       "code": 403,
-      "ms": 429
+      "ms": 766
     },
     {
       "url": "https://monlas.gios.gov.pl/",
       "code": 403,
-      "ms": 536
+      "ms": 623
     },
     {
       "url": "https://morskiesiedliska.gios.gov.pl/",
       "code": 403,
-      "ms": 526
+      "ms": 3310
     },
     {
       "url": "https://gios.gov.pl/chemizm_gleb/",
       "code": 403,
-      "ms": 317
+      "ms": 694
     }
   ]
 }
