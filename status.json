@@ -1,30 +1,30 @@
 {
-  "checked_at": "2027-01-02T03:23:36Z",
+  "checked_at": "2027-01-02T04:15:31Z",
   "results": [
     {
       "url": "https://clc.gios.gov.pl",
       "code": 200,
-      "ms": 913
+      "ms": 1130
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz/",
       "code": 200,
-      "ms": 1184
+      "ms": 1145
     },
     {
       "url": "https://powietrze.gios.gov.pl/depoz-cms/",
       "code": 404,
-      "ms": 1362
+      "ms": 1365
     },
     {
       "url": "https://powietrze.gios.gov.pl/pjp/current/depoz-api/",
       "code": 404,
-      "ms": 853
+      "ms": 599
     },
     {
       "url": "https://mjwp.gios.gov.pl/",
       "code": 200,
-      "ms": 1028
+      "ms": 1530
     },
     {
       "url": "https://www.gios.gov.pl/orzecznictwo_bip/rejestr.php",
@@ -44,22 +44,22 @@
     {
       "url": "https://monitoringptakow.gios.gov.pl/strona-glowna.html",
       "code": 200,
-      "ms": 1914
+      "ms": 1112
     },
     {
       "url": "https://ekoinfonet.gios.gov.pl/",
       "code": 503,
-      "ms": 1191
+      "ms": 584
     },
     {
       "url": "https://siedliska.gios.gov.pl/",
       "code": 200,
-      "ms": 1851
+      "ms": 1165
     },
     {
       "url": "https://inspire.gios.gov.pl/portal/",
       "code": 200,
-      "ms": 1172
+      "ms": 909
     },
     {
       "url": "https://www.gios.gov.pl/prtr/",
@@ -69,22 +69,22 @@
     {
       "url": "https://download.gios.gov.pl",
       "code": 0,
-      "ms": 25001
+      "ms": 25002
     },
     {
       "url": "https://monlas.gios.gov.pl/",
       "code": 200,
-      "ms": 1751
+      "ms": 1782
     },
     {
       "url": "https://morskiesiedliska.gios.gov.pl/",
       "code": 503,
-      "ms": 847
+      "ms": 749
     },
     {
       "url": "https://gios.gov.pl/chemizm_gleb/",
       "code": 0,
-      "ms": 25002
+      "ms": 25001
     }
   ]
 }
